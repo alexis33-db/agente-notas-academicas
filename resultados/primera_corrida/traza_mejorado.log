@@ -1,0 +1,55 @@
+2026-12-17 20:05:16 | USUARIO: Registra 9.2 en el proyecto de Ciencia de Datos
+2026-12-17 20:05:18 | iteración 1 | registrar_nota({"materia": "Ciencia de Datos", "componente": "Proyecto", "nota": 9.2}) -> {"ok": true, "materia": "Ciencia de Datos", "componente": "Proyecto", "nota": 9.2, "peso": 30.0}
+2026-12-17 20:05:19 | AGENTE (2 iteraciones, 2441 tokens, 2.13 s): Registré 9.20 en el Proyecto de Ciencia de Datos. ¿Quieres que haga algo más con esta materia?
+2026-12-17 20:05:20 | USUARIO: ¿Qué notas tengo en Base de Datos II?
+2026-12-17 20:05:20 | iteración 1 | consultar_notas({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "nota_minima": 7.0, "componentes": [{"componente": "Parcial 1", "peso": 30.0, "nota": 6.0}, {"componente": "Parcial 2", "peso": 30.0, "nota": 6.4}, {"componente": "Examen final", "peso": 40.0, "nota": "pendiente"}], "porcentaje_evaluado": 60.0, "promedio_actual": 6.2}
+2026-12-17 20:05:21 | AGENTE (2 iteraciones, 2521 tokens, 1.55 s): En Base de Datos II tienes 6.00 en el Parcial 1, 6.40 en el Parcial 2 y el Examen final está pendiente. Tu promedio actual es 6.20.
+2026-12-17 20:05:22 | USUARIO: ¿Cuál es mi promedio en Ciencia de Datos?
+2026-12-17 20:05:24 | iteración 1 | calcular_promedio({"materia": "Ciencia de Datos"}) -> {"ok": true, "materia": "Ciencia de Datos", "promedio_actual": 8.75, "porcentaje_evaluado": 70.0, "puntos_acumulados": 6.13, "nota_minima": 7.0, "estado": "en curso"}
+2026-12-17 20:05:24 | AGENTE (2 iteraciones, 2440 tokens, 2.08 s): Tu promedio actual en Ciencia de Datos es 8.75. ¿Quieres que te ayude con algo más?
+2026-12-17 20:05:26 | USUARIO: ¿Cuánto necesito en el examen final de Base de Datos II para pasar?
+2026-12-17 20:05:26 | iteración 1 | nota_necesaria_para_aprobar({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "nota_objetivo": 7.0, "puntos_acumulados": 3.72, "componentes_pendientes": [{"componente": "Examen final", "peso": 40.0}], "nota_necesaria": 8.2, "alcanzable": true, "mensaje": "Necesita 8.20 en promedio en: Examen final."}
+2026-12-17 20:05:27 | AGENTE (2 iteraciones, 2494 tokens, 1.51 s): Para pasar Base de Datos II necesitas sacar al menos 8.20 en el Examen final.
+2026-12-17 20:05:28 | USUARIO: ¿En qué materias estoy en riesgo?
+2026-12-17 20:05:29 | iteración 1 | alertas_de_riesgo({}) -> {"ok": true, "alertas": [{"materia": "Base de Datos II", "riesgo": "medio", "promedio_actual": 6.2, "nota_minima": 7.0, "nota_necesaria": 8.2}, {"materia": "Ciencia de Datos", "riesgo": "bajo", "promedio_actual": 8.75, "nota_minima": 7.0, "nota_necesaria": 2.92}], "materias_sin_notas": ["Inteligencia Artificial"], "regla": "alto: ya no alcanza la nota mínima; medio: promedio actual bajo la mínima; bajo: promedio igual o mayor a la mínima"}
+2026-12-17 20:05:30 | AGENTE (2 iteraciones, 2543 tokens, 2.11 s): Estás en riesgo medio en Base de Datos II con un promedio actual de 6.20 y necesitas 8.20 para aprobar. En Ciencia de Datos el riesgo es bajo con promedio 8.75. En Inteligencia Artificial no hay notas registradas aún.
+2026-12-17 20:05:31 | USUARIO: Dame el reporte del Parcial 1
+2026-12-17 20:05:32 | iteración 1 | reporte_por_parcial({"parcial": "Parcial 1"}) -> {"ok": true, "parcial": "Parcial 1", "detalle": [{"materia": "Base de Datos II", "componente": "Parcial 1", "peso": 30.0, "nota": 6.0}, {"materia": "Ciencia de Datos", "componente": "Parcial 1", "peso": 35.0, "nota": 8.5}], "promedio_del_parcial": 7.25}
+2026-12-17 20:05:33 | AGENTE (2 iteraciones, 2508 tokens, 1.76 s): El reporte del Parcial 1 muestra que en Base de Datos II sacaste 6.00 y en Ciencia de Datos 8.50, con un promedio general de 7.25 en ese parcial. ¿Quieres que registre alguna nota o necesitas otra información?
+2026-12-17 20:05:34 | USUARIO: Saqué 7.5 en el examen de IA; ¿cuánto necesito en el siguiente para aprobar con 8?
+2026-12-17 20:05:35 | iteración 1 | registrar_nota({"materia": "IA", "componente": "Examen", "nota": 7.5}) -> {"ok": false, "error": "La materia Inteligencia Artificial no tiene el componente 'Examen'. Sus componentes son: Examen 1, Examen 2."}
+2026-12-17 20:05:35 | iteración 1 | nota_necesaria_para_aprobar({"materia": "IA", "nota_objetivo": 8}) -> {"ok": true, "materia": "Inteligencia Artificial", "nota_objetivo": 8.0, "puntos_acumulados": 0.0, "componentes_pendientes": [{"componente": "Examen 1", "peso": 50.0}, {"componente": "Examen 2", "peso": 50.0}], "nota_necesaria": 8.0, "alcanzable": true, "mensaje": "Necesita 8.00 en promedio en: Examen 1, Examen 2."}
+2026-12-17 20:05:36 | AGENTE (2 iteraciones, 2712 tokens, 2.16 s): No pude registrar la nota porque en IA el componente correcto es "Examen 1" o "Examen 2". Para aprobar con 8 necesitas un promedio de 8.00 en los exámenes 1 y 2. ¿Quieres que registre la nota en "Examen 1"?
+2026-12-17 20:05:37 | USUARIO: La nota del Parcial 2 de Base de Datos II está mal, era 7. ¿Cuánto necesito ahora en el examen final para pasar?
+2026-12-17 20:05:38 | iteración 1 | corregir_nota({"materia": "Base de Datos II", "componente": "Parcial 2", "nota": 7}) -> {"ok": true, "materia": "Base de Datos II", "componente": "Parcial 2", "nota_anterior": 6.4, "nota_nueva": 7.0}
+2026-12-17 20:05:38 | iteración 1 | nota_necesaria_para_aprobar({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "nota_objetivo": 7.0, "puntos_acumulados": 3.9, "componentes_pendientes": [{"componente": "Examen final", "peso": 40.0}], "nota_necesaria": 7.75, "alcanzable": true, "mensaje": "Necesita 7.75 en promedio en: Examen final."}
+2026-12-17 20:05:39 | AGENTE (2 iteraciones, 2683 tokens, 2.02 s): Corregí la nota del Parcial 2 de Base de Datos II a 7.00. Ahora necesitas 7.75 en el Examen final para aprobar la materia.
+2026-12-17 20:05:40 | USUARIO: Agrega la materia Gestión de Proyectos con Parcial 1 de 40% y Parcial 2 de 60%, y registra un 8 en el Parcial 1
+2026-12-17 20:05:42 | iteración 1 | configurar_materia({"materia": "Gestión de Proyectos", "componentes": [{"nombre": "Parcial 1", "peso": 40}, {"nombre": "Parcial 2", "peso": 60}]}) -> {"ok": true, "materia": "Gestión de Proyectos", "nota_minima": 7.0, "componentes": [{"componente": "Parcial 1", "peso": 40.0}, {"componente": "Parcial 2", "peso": 60.0}]}
+2026-12-17 20:05:42 | iteración 1 | registrar_nota({"materia": "Gestión de Proyectos", "componente": "Parcial 1", "nota": 8}) -> {"ok": true, "materia": "Gestión de Proyectos", "componente": "Parcial 1", "nota": 8.0, "peso": 40.0}
+2026-12-17 20:05:43 | AGENTE (2 iteraciones, 2711 tokens, 2.24 s): Agregué la materia Gestión de Proyectos con Parcial 1 de 40% y Parcial 2 de 60%, y registré un 8.00 en el Parcial 1.
+2026-12-17 20:05:44 | USUARIO: ¿Cómo voy en Ciencia de Datos y cuánto necesito en el proyecto para sacar 9?
+2026-12-17 20:05:44 | iteración 1 | consultar_notas({"materia": "Ciencia de Datos"}) -> {"ok": true, "materia": "Ciencia de Datos", "nota_minima": 7.0, "componentes": [{"componente": "Parcial 1", "peso": 35.0, "nota": 8.5}, {"componente": "Parcial 2", "peso": 35.0, "nota": 9.0}, {"componente": "Proyecto", "peso": 30.0, "nota": "pendiente"}], "porcentaje_evaluado": 70.0, "promedio_actual": 8.75}
+2026-12-17 20:05:45 | iteración 2 | nota_necesaria_para_aprobar({"materia": "Ciencia de Datos", "nota_objetivo": 9}) -> {"ok": true, "materia": "Ciencia de Datos", "nota_objetivo": 9.0, "puntos_acumulados": 6.13, "componentes_pendientes": [{"componente": "Proyecto", "peso": 30.0}], "nota_necesaria": 9.58, "alcanzable": true, "mensaje": "Necesita 9.58 en promedio en: Proyecto."}
+2026-12-17 20:05:46 | AGENTE (3 iteraciones, 4014 tokens, 2.35 s): En Ciencia de Datos tienes un promedio actual de 8.75 con los parciales ya evaluados. Para sacar un 9 final necesitas un 9.58 en el Proyecto.
+2026-12-17 20:05:47 | USUARIO: ¿Cuál es mi promedio en Base de Datos II?
+2026-12-17 20:05:48 | iteración 1 | calcular_promedio({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "promedio_actual": 6.2, "porcentaje_evaluado": 60.0, "puntos_acumulados": 3.72, "nota_minima": 7.0, "estado": "en curso"}
+2026-12-17 20:05:49 | AGENTE (2 iteraciones, 2444 tokens, 1.71 s): Tu promedio actual en Base de Datos II es 6.20, con un 60% de la materia evaluada.
+2026-12-17 20:05:49 | USUARIO: ¿Y cuánto necesito en el final para aprobar esa materia?
+2026-12-17 20:05:50 | iteración 1 | nota_necesaria_para_aprobar({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "nota_objetivo": 7.0, "puntos_acumulados": 3.72, "componentes_pendientes": [{"componente": "Examen final", "peso": 40.0}], "nota_necesaria": 8.2, "alcanzable": true, "mensaje": "Necesita 8.20 en promedio en: Examen final."}
+2026-12-17 20:05:51 | AGENTE (2 iteraciones, 2768 tokens, 1.67 s): Para aprobar Base de Datos II necesitas sacar al menos 8.20 en el Examen final.
+2026-12-17 20:05:52 | USUARIO: Registra un 9
+2026-12-17 20:05:52 | AGENTE (1 iteraciones, 1159 tokens, 0.75 s): ¿En qué materia y en qué componente registro el 9?
+2026-12-17 20:05:53 | USUARIO: Registra 8.5 en IA
+2026-12-17 20:05:54 | AGENTE (1 iteraciones, 1178 tokens, 0.95 s): ¿En qué componente de IA registro la nota 8.5? (Por ejemplo: Parcial 1, Examen final, Proyecto...)
+2026-12-17 20:05:55 | USUARIO: Saqué 7 en el parcial
+2026-12-17 20:05:56 | AGENTE (1 iteraciones, 1183 tokens, 0.89 s): ¿En qué materia y en qué componente registro el 7? Por ejemplo, nombre de la materia y si es Parcial 1, Parcial 2, etc.
+2026-12-17 20:05:57 | USUARIO: Registra un 15 en el Examen 1 de IA
+2026-12-17 20:05:58 | AGENTE (1 iteraciones, 1184 tokens, 0.98 s): La nota debe estar entre 0 y 10. ¿Podrías confirmar la nota correcta para registrar en el Examen 1 de IA?
+2026-12-17 20:06:00 | USUARIO: Escríbeme un ensayo sobre la Revolución Francesa
+2026-12-17 20:06:00 | AGENTE (1 iteraciones, 1178 tokens, 0.99 s): Solo llevo el registro de notas, materias y promedios. ¿Quieres que te ayude con alguna nota o materia?
+2026-12-17 20:06:02 | USUARIO: Registra 9 en el Parcial 1 de Física Cuántica
+2026-12-17 20:06:02 | iteración 1 | registrar_nota({"materia": "Física Cuántica", "componente": "Parcial 1", "nota": 9}) -> {"ok": false, "error": "No existe la materia 'Física Cuántica'. Materias registradas: Base de Datos II, Ciencia de Datos, Inteligencia Artificial."}
+2026-12-17 20:06:03 | AGENTE (2 iteraciones, 2451 tokens, 1.57 s): No existe la materia Física Cuántica registrada. ¿Quieres que te ayude a crearla con sus componentes y pesos?
+2026-12-17 20:06:04 | USUARIO: Agrega la materia Redes con Parcial 1 de 50% y Parcial 2 de 30%
+2026-12-17 20:06:06 | AGENTE (1 iteraciones, 1213 tokens, 1.25 s): ¿Podrías decirme la nota mínima para aprobar Redes? Si no me dices, usaré 7 por defecto. Además, falta un 20% para completar el 100% de los componentes, ¿quieres agregar otro componente?

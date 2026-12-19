@@ -1,0 +1,12 @@
+[theme]
+base = "light"
+primaryColor = "#2350C8"
+textColor = "#17233B"
+baseRadius = "none"
+buttonRadius = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

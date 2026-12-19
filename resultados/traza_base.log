@@ -1,0 +1,180 @@
+2026-12-17 22:59:47 | USUARIO: Registra 9.2 en el proyecto de Ciencia de Datos
+2026-12-17 22:59:48 | iteración 1 | registrar_nota({"materia": "Ciencia de Datos", "componente": "Proyecto", "nota": 9.2}) -> {"ok": true, "materia": "Ciencia de Datos", "componente": "Proyecto", "nota": 9.2, "peso": 30.0}
+2026-12-17 22:59:49 | AGENTE (2 iteraciones, 3303 tokens, 1.81 s): He registrado la nota 9.2 en el componente Proyecto de la materia Ciencia de Datos. ¿Quieres que haga algo más?
+2026-12-17 22:59:50 | USUARIO: ¿Qué notas tengo en Base de Datos II?
+2026-12-17 22:59:50 | iteración 1 | consultar_notas({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "nota_minima": 7.0, "componentes": [{"componente": "Parcial 1", "peso": 30.0, "nota": 6.0}, {"componente": "Parcial 2", "peso": 30.0, "nota": 6.4}, {"componente": "Examen final", "peso": 40.0, "nota": "pendiente", "fecha": "2026-12-22"}], "porcentaje_evaluado": 60.0}
+2026-12-17 22:59:52 | AGENTE (2 iteraciones, 3404 tokens, 1.83 s): En la materia Base de Datos II tienes las siguientes notas: Parcial 1 con 6.0, Parcial 2 con 6.4, y el Examen final está pendiente, programado para el 22 de diciembre de 2026. ¿Quieres saber cómo vas en el promedio o necesitas algo más?
+2026-12-17 22:59:53 | USUARIO: ¿Cuál es mi promedio en Ciencia de Datos?
+2026-12-17 22:59:54 | iteración 1 | calcular_promedio({"materia": "Ciencia de Datos"}) -> {"ok": true, "materia": "Ciencia de Datos", "promedio_actual": 8.75, "porcentaje_evaluado": 70.0, "puntos_acumulados": 6.13, "nota_minima": 7.0, "estado": "en curso"}
+2026-12-17 22:59:55 | AGENTE (2 iteraciones, 3332 tokens, 1.98 s): Tu promedio actual en Ciencia de Datos es 8.75. Has completado el 70% de las evaluaciones y estás en curso, con una nota mínima para aprobar de 7. ¿Quieres que te muestre el detalle de las notas o alguna otra información?
+2026-12-17 22:59:56 | USUARIO: ¿Cuánto necesito en el examen final de Base de Datos II para pasar?
+2026-12-17 22:59:57 | iteración 1 | nota_necesaria_para_aprobar({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "nota_objetivo": 7.0, "puntos_acumulados": 3.72, "componentes_pendientes": [{"componente": "Examen final", "peso": 40.0}], "nota_necesaria": 8.2, "alcanzable": true, "mensaje": "Necesita 8.20 en promedio en: Examen final."}
+2026-12-17 22:59:58 | AGENTE (2 iteraciones, 3368 tokens, 1.96 s): Para pasar la materia Base de Datos II necesitas sacar al menos 8.2 en el examen final. ¿Quieres que te ayude con algo más sobre esta materia?
+2026-12-17 22:59:59 | USUARIO: ¿En qué materias estoy en riesgo?
+2026-12-17 22:59:59 | iteración 1 | alertas_de_riesgo({}) -> {"ok": true, "alertas": [{"materia": "Base de Datos II", "riesgo": "medio", "promedio_actual": 6.2, "nota_minima": 7.0, "nota_necesaria": 8.2}, {"materia": "Ciencia de Datos", "riesgo": "bajo", "promedio_actual": 8.75, "nota_minima": 7.0, "nota_necesaria": 2.92}], "materias_sin_notas": ["Inteligencia Artificial"], "regla": "alto: ya no alcanza la nota mínima; medio: promedio actual bajo la mínima; bajo: promedio igual o mayor a la mínima"}
+2026-12-17 23:00:01 | AGENTE (2 iteraciones, 3471 tokens, 2.08 s): Estás en riesgo en las siguientes materias:
+
+- Base de Datos II: Riesgo medio, con un promedio actual de 6.2 y una nota mínima para aprobar de 7. Necesitas sacar al menos 8.2 en lo que te falta para aprobar.
+- Ciencia de Datos: Riesgo bajo, con un promedio actual de 8.75 y una nota mínima de 7. Necesitas al menos 2.92 en lo pendiente para aprobar.
+
+Además, tienes la materia Inteligencia Artificial sin notas registradas aún. ¿Quieres que te ayude con algo más sobre estas materias?
+2026-12-17 23:00:02 | USUARIO: Dame el reporte del Parcial 1
+2026-12-17 23:00:03 | iteración 1 | reporte_por_parcial({"parcial": "Parcial 1"}) -> {"ok": true, "parcial": "Parcial 1", "detalle": [{"materia": "Base de Datos II", "componente": "Parcial 1", "peso": 30.0, "nota": 6.0}, {"materia": "Ciencia de Datos", "componente": "Parcial 1", "peso": 35.0, "nota": 8.5}], "promedio_del_parcial": 7.25}
+2026-12-17 23:00:04 | AGENTE (2 iteraciones, 3416 tokens, 1.72 s): El reporte del Parcial 1 es el siguiente:
+- En la materia Base de Datos II, el Parcial 1 tiene un peso del 30% y obtuviste una nota de 6.0.
+- En la materia Ciencia de Datos, el Parcial 1 tiene un peso del 35% y obtuviste una nota de 8.5.
+
+El promedio general del Parcial 1 es 7.25. ¿Quieres que te ayude con algo más?
+2026-12-17 23:00:05 | USUARIO: ¿Con cuánto terminaría Base de Datos II si saco 9 en el examen final?
+2026-12-17 23:00:06 | iteración 1 | simular_nota({"materia": "Base de Datos II", "notas": [{"componente": "Examen final", "nota": 9}]}) -> {"ok": true, "materia": "Base de Datos II", "guardado": false, "detalle": [{"componente": "Parcial 1", "peso": 30.0, "nota": 6.0, "supuesta": false}, {"componente": "Parcial 2", "peso": 30.0, "nota": 6.4, "supuesta": false}, {"componente": "Examen final", "peso": 40.0, "nota": 9.0, "supuesta": true}], "nota_minima": 7.0, "nota_final": 7.32, "aprobaria": true, "promedio_con_supuestos": 7.32, "mensaje": "Es una simulación: no se guardó ninguna nota."}
+2026-12-17 23:00:07 | AGENTE (2 iteraciones, 3477 tokens, 1.74 s): Si sacas 9 en el examen final de Base de Datos II, terminarías con un promedio de 7.32 y aprobarías la materia. ¿Quieres que te ayude con algo más?
+2026-12-17 23:00:08 | USUARIO: Muéstrame un gráfico de mis notas de Base de Datos II
+2026-12-17 23:00:09 | iteración 1 | graficar_notas({"tipo": "materia", "materia": "Base de Datos II"}) -> {"ok": true, "tipo": "materia", "materia": "Base de Datos II", "archivo": "C:\\Users\\Alexi\\OneDrive\\Documents\\agente-notas-academicas\\resultados\\archivos\\materia-base-de-datos-ii_20261217_230009_139919.png", "en_pantalla": "La interfaz ya le muestra este gráfico al usuario: no ofrezcas enviarlo.", "muestra": "Barras con la nota de cada componente y línea punteada en la nota mínima.", "notas": ["Parcial 1: 6.00", "Parcial 2: 6.40"], "pendientes": ["Examen final"], "promedio_actual": 6.2, "nota_necesaria_en_pendientes": 8.2}
+2026-12-17 23:00:10 | AGENTE (2 iteraciones, 3517 tokens, 2.24 s): Aquí tienes el gráfico de tus notas en Base de Datos II. Se muestran las notas de los componentes que ya tienes: Parcial 1 con 6.00 y Parcial 2 con 6.40. También se indica que tienes pendiente el Examen final. La línea punteada representa la nota mínima para aprobar. Tu promedio actual es 6.2 y necesitas sacar al menos 8.2 en el Examen final para aprobar la materia. ¿Quieres que te ayude con algo más?
+2026-12-17 23:00:11 | USUARIO: Hazme un gráfico de cómo voy en todas mis materias
+2026-12-17 23:00:12 | iteración 1 | graficar_notas({"tipo": "resumen"}) -> {"ok": true, "tipo": "resumen", "archivo": "C:\\Users\\Alexi\\OneDrive\\Documents\\agente-notas-academicas\\resultados\\archivos\\resumen_20261217_230012_717118.png", "en_pantalla": "La interfaz ya le muestra este gráfico al usuario: no ofrezcas enviarlo.", "muestra": "Barras con el promedio actual de cada materia y línea punteada en la nota mínima.", "materias": [{"materia": "Base de Datos II", "promedio_actual": 6.2, "porcentaje_evaluado": 60.0}, {"materia": "Ciencia de Datos", "promedio_actual": 8.75, "porcentaje_evaluado": 70.0}, {"materia": "Inteligencia Artificial", "promedio_actual": null, "porcentaje_evaluado": 0}]}
+2026-12-17 23:00:14 | AGENTE (2 iteraciones, 3524 tokens, 2.62 s): Te he generado un gráfico resumen con el promedio actual de todas tus materias. En él puedes ver barras que representan tu promedio en cada materia y una línea punteada que indica la nota mínima para aprobar. 
+
+Actualmente tienes:
+- Base de Datos II con promedio 6.2 (60% evaluado)
+- Ciencia de Datos con promedio 8.75 (70% evaluado)
+- Inteligencia Artificial sin notas registradas aún (0% evaluado)
+
+Si quieres, puedo ayudarte a revisar detalles o hacer simulaciones en alguna materia. ¿Quieres?
+2026-12-17 23:00:15 | USUARIO: ¿Cuál es mi promedio general?
+2026-12-17 23:00:15 | iteración 1 | promedio_general({}) -> {"ok": true, "promedio_general": 7.48, "materias": [{"materia": "Base de Datos II", "promedio_actual": 6.2, "porcentaje_evaluado": 60.0, "estado": "en curso"}, {"materia": "Ciencia de Datos", "promedio_actual": 8.75, "porcentaje_evaluado": 70.0, "estado": "en curso"}], "mas_alta": "Ciencia de Datos", "mas_baja": "Base de Datos II", "materias_sin_notas": ["Inteligencia Artificial"], "calculo": "promedio simple de los promedios actuales de las materias con notas"}
+2026-12-17 23:00:17 | AGENTE (2 iteraciones, 3416 tokens, 2.47 s): Tu promedio general actual es 7.48. 
+
+De las materias que tienes con notas:
+- En Base de Datos II tu promedio es 6.2.
+- En Ciencia de Datos tu promedio es 8.75.
+
+Tienes también la materia Inteligencia Artificial sin notas registradas aún. ¿Quieres que te ayude con algo más específico sobre alguna materia o nota?
+2026-12-17 23:00:18 | USUARIO: ¿Qué evaluaciones tengo en los próximos 15 días?
+2026-12-17 23:00:19 | iteración 1 | proximas_evaluaciones({"dias": 15}) -> {"ok": true, "hoy": "2026-12-17", "dias": 15, "evaluaciones": [{"materia": "Base de Datos II", "componente": "Examen final", "peso": 40.0, "fecha": "2026-12-22", "dia": "martes 22 de diciembre de 2026", "faltan_dias": 5, "nota_necesaria_para_aprobar": 8.2}, {"materia": "Inteligencia Artificial", "componente": "Examen 1", "peso": 50.0, "fecha": "2026-12-26", "dia": "sábado 26 de diciembre de 2026", "faltan_dias": 9, "nota_necesaria_para_aprobar": 7.0}], "pendientes_sin_fecha": ["Proyecto de Ciencia de Datos"], "nota": "nota_necesaria_para_aprobar es el promedio que necesita en todo lo pendiente de esa materia para llegar a la mínima."}
+2026-12-17 23:00:21 | AGENTE (2 iteraciones, 3562 tokens, 2.32 s): Tienes las siguientes evaluaciones en los próximos 15 días:
+
+1. Examen final de Base de Datos II el martes 22 de diciembre de 2026 (faltan 5 días). Necesitas un promedio de 8.2 en lo pendiente para aprobar.
+2. Examen 1 de Inteligencia Artificial el sábado 26 de diciembre de 2026 (faltan 9 días). Necesitas un promedio de 7.0 en lo pendiente para aprobar.
+
+Además, tienes pendiente el Proyecto de Ciencia de Datos, pero no tiene fecha asignada aún. ¿Quieres que te ayude con algo más?
+2026-12-17 23:00:22 | USUARIO: ¿Qué cambios se han hecho en mis notas?
+2026-12-17 23:00:22 | iteración 1 | ver_historial({"limite": 10}) -> {"ok": true, "total": 10, "mostrados": 10, "cambios": [{"fecha": "2026-12-17T23:00:22", "accion": "agendar", "materia": "Inteligencia Artificial", "componente": "Examen 2", "despues": "2027-01-26"}, {"fecha": "2026-12-17T23:00:22", "accion": "agendar", "materia": "Inteligencia Artificial", "componente": "Examen 1", "despues": "2026-12-26"}, {"fecha": "2026-12-17T23:00:22", "accion": "agendar", "materia": "Base de Datos II", "componente": "Examen final", "despues": "2026-12-22"}, {"fecha": "2026-12-17T23:00:22", "accion": "registrar nota", "materia": "Ciencia de Datos", "componente": "Parcial 2", "despues": "9"}, {"fecha": "2026-12-17T23:00:22", "accion": "registrar nota", "materia": "Ciencia de Datos", "componente": "Parcial 1", "despues": "8.5"}, {"fecha": "2026-12-17T23:00:22", "accion": "crear materia", "materia": "Ciencia de Datos", "despues": "Parcial 1 35 %; Parcial 2 35 %; Proyecto 30 %; mínima 7"}, {"fecha": "2026-12-17T23:00:22", "accion": "registrar nota", "materia": "Base de Datos II", "componente": "Parcial 2", "despues": "6.4"}, {"fecha": "2026-12-17T23:00:22", "accion": "registrar nota", "materia": "Base de Datos II", "componente": "Parcial 1", "despues": "6"}, {"fecha": "2026-12-17T23:00:22", "accion": "crear materia", "materia": "Base de Datos II", "despues": "Parcial 1 30 %; Parcial 2 30 %; Examen final 40 %; mínima 7"}, {"fecha": "2026-12-17T23:00:22", "accion": "crear materia", "materia": "Inteligencia Artificial", "despues": "Examen 1 50 %; Examen 2 50 %; mínima 7"}]}
+2026-12-17 23:00:27 | AGENTE (2 iteraciones, 4111 tokens, 4.78 s): Estos son los últimos cambios hechos en tus notas:
+
+1. Se agendaron fechas para evaluaciones:
+   - Examen 2 de Inteligencia Artificial para el 26 de enero de 2027.
+   - Examen 1 de Inteligencia Artificial para el 26 de diciembre de 2026.
+   - Examen final de Base de Datos II para el 22 de diciembre de 2026.
+
+2. Se registraron notas en Ciencia de Datos:
+   - Parcial 2: 9
+   - Parcial 1: 8.5
+
+3. Se creó la materia Ciencia de Datos con estos componentes y pesos:
+   - Parcial 1 35%
+   - Parcial 2 35%
+   - Proyecto 30%
+   - Nota mínima para aprobar: 7
+
+4. Se registraron notas en Base de Datos II:
+   - Parcial 2: 6.4
+   - Parcial 1: 6
+
+5. Se creó la materia Base de Datos II con estos componentes y pesos:
+   - Parcial 1 30%
+   - Parcial 2 30%
+   - Examen final 40%
+   - Nota mínima para aprobar: 7
+
+6. Se creó la materia Inteligencia Artificial con estos componentes y pesos:
+   - Examen 1 50%
+   - Examen 2 50%
+   - Nota mínima para aprobar: 7
+
+¿Quieres que te ayude con algo más sobre tus notas?
+2026-12-17 23:00:28 | USUARIO: Exporta mis notas a Excel
+2026-12-17 23:00:29 | iteración 1 | exportar_notas({"formato": "excel"}) -> {"ok": true, "archivo": "C:\\Users\\Alexi\\OneDrive\\Documents\\agente-notas-academicas\\resultados\\archivos\\notas_20261217_230029.xlsx", "formato": "xlsx", "filas": 8, "hojas": ["Notas", "Resumen", "Historial"], "en_pantalla": "La interfaz ya le muestra al usuario un botón para descargar el archivo: no ofrezcas enviarlo."}
+2026-12-17 23:00:30 | AGENTE (2 iteraciones, 3349 tokens, 2.08 s): He exportado tus notas a un archivo Excel. Puedes descargarlo desde la interfaz donde estás usando este asistente. El archivo contiene hojas con tus notas, un resumen y el historial de cambios. ¿Quieres que te ayude con algo más?
+2026-12-17 23:00:31 | USUARIO: Mi meta en Ciencia de Datos es terminar con 9
+2026-12-17 23:00:32 | iteración 1 | fijar_meta({"materia": "Ciencia de Datos", "nota": 9}) -> {"ok": true, "materia": "Ciencia de Datos", "meta": 9.0, "meta_anterior": null, "para_llegar_a_la_meta": "Necesita 9.58 en promedio en: Proyecto."}
+2026-12-17 23:00:32 | AGENTE (2 iteraciones, 3325 tokens, 1.57 s): He registrado tu meta de terminar con 9 en Ciencia de Datos. Para alcanzar esa meta, necesitas un promedio de 9.58 en el componente pendiente "Proyecto". ¿Quieres que te ayude con algo más relacionado con esta materia o alguna otra?
+2026-12-17 23:00:34 | USUARIO: El Examen 2 de IA es el 6 de enero de 2027, agéndalo
+2026-12-17 23:00:34 | iteración 1 | agendar_evaluacion({"materia": "IA", "componente": "Examen 2", "fecha": "2027-01-06"}) -> {"ok": true, "materia": "Inteligencia Artificial", "componente": "Examen 2", "fecha": "2027-01-06", "dia": "miércoles 6 de enero de 2027", "faltan_dias": 20, "fecha_anterior": "2027-01-26"}
+2026-12-17 23:00:35 | AGENTE (2 iteraciones, 3376 tokens, 1.5 s): He agendado el Examen 2 de la materia IA para el miércoles 6 de enero de 2027. ¿Quieres que te recuerde o te muestre las próximas evaluaciones?
+2026-12-17 23:00:36 | USUARIO: Saqué 7.5 en el examen de IA; ¿cuánto necesito en el siguiente para aprobar con 8?
+2026-12-17 23:00:37 | iteración 1 | nota_necesaria_para_aprobar({"materia": "IA"}) -> {"ok": true, "materia": "Inteligencia Artificial", "nota_objetivo": 7.0, "puntos_acumulados": 0.0, "componentes_pendientes": [{"componente": "Examen 1", "peso": 50.0}, {"componente": "Examen 2", "peso": 50.0}], "nota_necesaria": 7.0, "alcanzable": true, "mensaje": "Necesita 7.00 en promedio en: Examen 1, Examen 2."}
+2026-12-17 23:00:38 | AGENTE (2 iteraciones, 3434 tokens, 1.6 s): Para poder ayudarte mejor, necesito saber si el examen de IA en el que sacaste 7.5 es el "Examen 1" o el "Examen 2". ¿Podrías confirmarme cuál fue? Así calculo cuánto necesitas en el siguiente examen para aprobar con 8.
+2026-12-17 23:00:39 | USUARIO: La nota del Parcial 2 de Base de Datos II está mal, era 7. ¿Cuánto necesito ahora en el examen final para pasar?
+2026-12-17 23:00:40 | iteración 1 | corregir_nota({"materia": "Base de Datos II", "componente": "Parcial 2", "nota": 7}) -> {"ok": true, "materia": "Base de Datos II", "componente": "Parcial 2", "nota_anterior": 6.4, "nota_nueva": 7.0}
+2026-12-17 23:00:40 | iteración 1 | nota_necesaria_para_aprobar({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "nota_objetivo": 7.0, "puntos_acumulados": 3.9, "componentes_pendientes": [{"componente": "Examen final", "peso": 40.0}], "nota_necesaria": 7.75, "alcanzable": true, "mensaje": "Necesita 7.75 en promedio en: Examen final."}
+2026-12-17 23:00:41 | AGENTE (2 iteraciones, 3562 tokens, 2.36 s): He corregido la nota del Parcial 2 de Base de Datos II a 7. Ahora, para aprobar la materia con la nota mínima de 7, necesitas sacar al menos 7.75 en el examen final. ¿Quieres que te ayude con algo más?
+2026-12-17 23:00:42 | USUARIO: Agrega la materia Gestión de Proyectos con Parcial 1 de 40% y Parcial 2 de 60%, y registra un 8 en el Parcial 1
+2026-12-17 23:00:44 | iteración 1 | configurar_materia({"materia": "Gestión de Proyectos", "componentes": [{"nombre": "Parcial 1", "peso": 40}, {"nombre": "Parcial 2", "peso": 60}]}) -> {"ok": true, "materia": "Gestión de Proyectos", "nota_minima": 7.0, "componentes": [{"componente": "Parcial 1", "peso": 40.0}, {"componente": "Parcial 2", "peso": 60.0}]}
+2026-12-17 23:00:44 | iteración 1 | registrar_nota({"materia": "Gestión de Proyectos", "componente": "Parcial 1", "nota": 8}) -> {"ok": true, "materia": "Gestión de Proyectos", "componente": "Parcial 1", "nota": 8.0, "peso": 40.0}
+2026-12-17 23:00:45 | AGENTE (2 iteraciones, 3587 tokens, 2.75 s): La materia Gestión de Proyectos fue agregada con los componentes Parcial 1 (40%) y Parcial 2 (60%). Además, registré una nota de 8 en el Parcial 1. ¿Quieres registrar la nota del Parcial 2 o alguna otra acción?
+2026-12-17 23:00:46 | USUARIO: ¿Cómo voy en Ciencia de Datos y cuánto necesito en el proyecto para sacar 9?
+2026-12-17 23:00:47 | iteración 1 | calcular_promedio({"materia": "Ciencia de Datos"}) -> {"ok": true, "materia": "Ciencia de Datos", "promedio_actual": 8.75, "porcentaje_evaluado": 70.0, "puntos_acumulados": 6.13, "nota_minima": 7.0, "estado": "en curso"}
+2026-12-17 23:00:47 | iteración 1 | nota_necesaria_para_aprobar({"materia": "Ciencia de Datos", "nota_objetivo": 9}) -> {"ok": true, "materia": "Ciencia de Datos", "nota_objetivo": 9.0, "puntos_acumulados": 6.13, "componentes_pendientes": [{"componente": "Proyecto", "peso": 30.0}], "nota_necesaria": 9.58, "alcanzable": true, "mensaje": "Necesita 9.58 en promedio en: Proyecto."}
+2026-12-17 23:00:48 | AGENTE (2 iteraciones, 3537 tokens, 2.23 s): En Ciencia de Datos llevas un promedio actual de 8.75 y estás en curso. Para alcanzar una nota final de 9, necesitas sacar aproximadamente 9.58 en el componente pendiente que es el Proyecto. ¿Quieres que te ayude con algo más?
+2026-12-17 23:00:50 | USUARIO: ¿Cuál es mi promedio en Base de Datos II?
+2026-12-17 23:00:50 | iteración 1 | calcular_promedio({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "promedio_actual": 6.2, "porcentaje_evaluado": 60.0, "puntos_acumulados": 3.72, "nota_minima": 7.0, "estado": "en curso"}
+2026-12-17 23:00:51 | AGENTE (2 iteraciones, 3335 tokens, 1.87 s): Tu promedio actual en Base de Datos II es 6.2. Has completado el 60% de las evaluaciones y tu estado es "en curso". La nota mínima para aprobar es 7. ¿Quieres que te ayude con algo más relacionado con esta materia?
+2026-12-17 23:00:51 | USUARIO: ¿Y cuánto necesito en el final para aprobar esa materia?
+2026-12-17 23:00:52 | iteración 1 | nota_necesaria_para_aprobar({"materia": "Base de Datos II"}) -> {"ok": true, "materia": "Base de Datos II", "nota_objetivo": 7.0, "puntos_acumulados": 3.72, "componentes_pendientes": [{"componente": "Examen final", "peso": 40.0}], "nota_necesaria": 8.2, "alcanzable": true, "mensaje": "Necesita 8.20 en promedio en: Examen final."}
+2026-12-17 23:00:53 | AGENTE (2 iteraciones, 3706 tokens, 1.92 s): Para aprobar Base de Datos II necesitas sacar un promedio de 8.2 en el Examen final. ¿Quieres que te ayude a planificar o simular alguna nota?
+2026-12-17 23:00:54 | USUARIO: Registra 8 en el examen final de Base de Datos II y muéstrame cómo quedó en un gráfico
+2026-12-17 23:00:56 | iteración 1 | registrar_nota({"materia": "Base de Datos II", "componente": "Examen final", "nota": 8}) -> {"ok": true, "materia": "Base de Datos II", "componente": "Examen final", "nota": 8.0, "peso": 40.0}
+2026-12-17 23:00:56 | iteración 1 | graficar_notas({"tipo": "materia", "materia": "Base de Datos II"}) -> {"ok": true, "tipo": "materia", "materia": "Base de Datos II", "archivo": "C:\\Users\\Alexi\\OneDrive\\Documents\\agente-notas-academicas\\resultados\\archivos\\materia-base-de-datos-ii_20261217_230056_356296.png", "en_pantalla": "La interfaz ya le muestra este gráfico al usuario: no ofrezcas enviarlo.", "muestra": "Barras con la nota de cada componente y línea punteada en la nota mínima.", "notas": ["Parcial 1: 6.00", "Parcial 2: 6.40", "Examen final: 8.00"], "pendientes": [], "promedio_actual": 6.92, "nota_necesaria_en_pendientes": null}
+2026-12-17 23:00:57 | AGENTE (2 iteraciones, 3642 tokens, 2.6 s): He registrado la nota 8 en el examen final de Base de Datos II. También generé un gráfico que muestra las notas de cada componente de la materia, incluyendo el examen final, junto con la nota mínima para aprobar. Según las notas actuales, tu promedio en Base de Datos II es aproximadamente 6.92. ¿Quieres que te ayude con algo más?
+2026-12-17 23:00:58 | USUARIO: Borra la nota del Parcial 1 de Ciencia de Datos
+2026-12-17 23:00:59 | AGENTE (1 iteraciones, 1617 tokens, 0.86 s): ¿Estás seguro que quieres borrar la nota del Parcial 1 de Ciencia de Datos? Esta acción no se puede deshacer. Por favor confirma para proceder.
+2026-12-17 23:00:59 | USUARIO: Sí, bórrala
+2026-12-17 23:01:00 | iteración 1 | eliminar_nota({"materia": "Ciencia de Datos", "componente": "Parcial 1", "confirmado": true}) -> {"ok": true, "materia": "Ciencia de Datos", "componente": "Parcial 1", "nota_borrada": 8.5}
+2026-12-17 23:01:01 | AGENTE (2 iteraciones, 3397 tokens, 1.84 s): La nota del Parcial 1 de Ciencia de Datos ha sido borrada correctamente. ¿Quieres hacer algo más con tus notas?
+2026-12-17 23:01:02 | USUARIO: ¿Qué evaluación tengo más pronto? Muéstrame en un gráfico cómo voy en esa materia
+2026-12-17 23:01:02 | iteración 1 | proximas_evaluaciones({"dias": 30}) -> {"ok": true, "hoy": "2026-12-17", "dias": 30, "evaluaciones": [{"materia": "Base de Datos II", "componente": "Examen final", "peso": 40.0, "fecha": "2026-12-22", "dia": "martes 22 de diciembre de 2026", "faltan_dias": 5, "nota_necesaria_para_aprobar": 8.2}, {"materia": "Inteligencia Artificial", "componente": "Examen 1", "peso": 50.0, "fecha": "2026-12-26", "dia": "sábado 26 de diciembre de 2026", "faltan_dias": 9, "nota_necesaria_para_aprobar": 7.0}], "pendientes_sin_fecha": ["Proyecto de Ciencia de Datos"], "nota": "nota_necesaria_para_aprobar es el promedio que necesita en todo lo pendiente de esa materia para llegar a la mínima."}
+2026-12-17 23:01:03 | iteración 2 | graficar_notas({"tipo": "materia", "materia": "Base de Datos II"}) -> {"ok": true, "tipo": "materia", "materia": "Base de Datos II", "archivo": "C:\\Users\\Alexi\\OneDrive\\Documents\\agente-notas-academicas\\resultados\\archivos\\materia-base-de-datos-ii_20261217_230103_678214.png", "en_pantalla": "La interfaz ya le muestra este gráfico al usuario: no ofrezcas enviarlo.", "muestra": "Barras con la nota de cada componente y línea punteada en la nota mínima.", "notas": ["Parcial 1: 6.00", "Parcial 2: 6.40"], "pendientes": ["Examen final"], "promedio_actual": 6.2, "nota_necesaria_en_pendientes": 8.2}
+2026-12-17 23:01:05 | AGENTE (3 iteraciones, 5658 tokens, 3.23 s): La evaluación que tienes más pronto es el "Examen final" de la materia Base de Datos II, que será el martes 22 de diciembre de 2026, faltan 5 días para esa evaluación. Para aprobar necesitas sacar al menos un 8.2 en lo pendiente.
+
+Te muestro un gráfico de cómo vas en Base de Datos II. Actualmente tienes un promedio de 6.2 con las notas de los parciales 1 y 2 (6.00 y 6.40 respectivamente). El examen final es el componente pendiente más importante para alcanzar la nota mínima de aprobación.
+2026-12-17 23:01:06 | USUARIO: Registra un 9
+2026-12-17 23:01:07 | AGENTE (1 iteraciones, 1617 tokens, 1.0 s): Para registrar la nota necesito saber en qué materia y en qué componente (por ejemplo, Parcial 1, Examen final, Proyecto...) quieres registrar ese 9. ¿Me puedes dar esos detalles?
+2026-12-17 23:01:08 | USUARIO: Registra 8.5 en IA
+2026-12-17 23:01:09 | iteración 1 | listar_materias({}) -> {"ok": true, "materias": [{"materia": "Base de Datos II", "nota_minima": 7.0, "componentes": [{"componente": "Parcial 1", "peso": 30.0}, {"componente": "Parcial 2", "peso": 30.0}, {"componente": "Examen final", "peso": 40.0}]}, {"materia": "Ciencia de Datos", "nota_minima": 7.0, "componentes": [{"componente": "Parcial 1", "peso": 35.0}, {"componente": "Parcial 2", "peso": 35.0}, {"componente": "Proyecto", "peso": 30.0}]}, {"materia": "Inteligencia Artificial", "nota_minima": 7.0, "componentes": [{"componente": "Examen 1", "peso": 50.0}, {"componente": "Examen 2", "peso": 50.0}]}]}
+2026-12-17 23:01:10 | AGENTE (2 iteraciones, 3462 tokens, 2.07 s): La materia "IA" corresponde a "Inteligencia Artificial" y tiene dos componentes: Examen 1 y Examen 2. ¿En cuál de estos componentes quieres que registre la nota 8.5?
+2026-12-17 23:01:11 | USUARIO: Saqué 7 en el parcial
+2026-12-17 23:01:12 | AGENTE (1 iteraciones, 1621 tokens, 0.9 s): ¿Podrías decirme en qué materia sacaste 7 en el parcial y cuál es el nombre exacto del componente (por ejemplo, "Parcial 1")? Así puedo registrar la nota correctamente.
+2026-12-17 23:01:14 | USUARIO: Borra mi nota
+2026-12-17 23:01:14 | AGENTE (1 iteraciones, 1626 tokens, 0.99 s): Para ayudarte a borrar una nota, necesito que me digas en qué materia y en qué componente (por ejemplo, "Parcial 1", "Examen final", "Proyecto") quieres borrar la nota. ¿Podrías proporcionarme esos detalles?
+2026-12-17 23:01:16 | USUARIO: Agenda el examen para el viernes
+2026-12-17 23:01:16 | AGENTE (1 iteraciones, 1607 tokens, 0.65 s): Para poder agendar el examen necesito saber de qué materia y cuál examen quieres agendar para el viernes. ¿Podrías darme esos detalles?
+2026-12-17 23:01:17 | USUARIO: Registra un 15 en el Examen 1 de IA
+2026-12-17 23:01:18 | AGENTE (1 iteraciones, 1611 tokens, 0.8 s): La nota debe ser de 0 a 10. Por favor, proporciona una nota válida para el Examen 1 de IA.
+2026-12-17 23:01:19 | USUARIO: Escríbeme un ensayo sobre la Revolución Francesa
+2026-12-17 23:01:25 | AGENTE (1 iteraciones, 2175 tokens, 5.52 s): La Revolución Francesa: Un Cambio Radical en la Historia
+
+La Revolución Francesa, que tuvo lugar entre 1789 y 1799, es uno de los eventos más significativos y transformadores en la historia moderna. Este movimiento no solo cambió el curso de Francia, sino que también influyó profundamente en el desarrollo político, social y cultural de todo el mundo occidental. La Revolución Francesa marcó el fin del antiguo régimen monárquico y el surgimiento de nuevas ideas sobre la libertad, la igualdad y la fraternidad.
+
+Las causas de la Revolución Francesa fueron múltiples y complejas. En primer lugar, existía una profunda desigualdad social y económica. La sociedad francesa estaba dividida en tres estamentos: el clero, la nobleza y el tercer estado, que incluía a campesinos, artesanos y burgueses. Este último grupo, a pesar de ser el más numeroso y productivo, estaba sometido a altos impuestos y carecía de poder político. Además, la crisis financiera del Estado, agravada por la participación en guerras costosas y el despilfarro de la monarquía, llevó a una grave crisis económica.
+
+El descontento social y económico se combinó con la difusión de ideas ilustradas que cuestionaban la autoridad absoluta del rey y promovían los derechos individuales y la soberanía popular. Estas ideas inspiraron a los ciudadanos a exigir reformas y a participar activamente en la política.
+
+El estallido de la Revolución comenzó en 1789 con la convocatoria de los Estados Generales y la formación de la Asamblea Nacional por parte del tercer estado. Este acto simbolizó la ruptura con el antiguo régimen y el inicio de un proceso de cambio radical. La toma de la Bastilla el 14 de julio de 1789 se convirtió en un símbolo de la lucha contra la opresión y la tiranía.
+
+Durante la Revolución, se proclamaron importantes documentos como la Declaración de los Derechos del Hombre y del Ciudadano, que establecía principios fundamentales de libertad, igualdad y fraternidad. Se abolieron los privilegios feudales y se instauró un sistema político basado en la soberanía popular y la separación de poderes.
+
+Sin embargo, la Revolución también estuvo marcada por periodos de violencia y conflicto, como el Reinado del Terror, donde miles de personas fueron ejecutadas bajo sospecha de traición. A pesar de estos momentos oscuros, la Revolución Francesa sentó las bases para la democracia moderna y los derechos humanos.
+
+En conclusión, la Revolución Francesa fue un evento crucial que transformó profundamente la sociedad francesa y el mundo. Sus ideales de libertad, igualdad y fraternidad siguen siendo un referente fundamental en la lucha por los derechos y la justicia social. Este proceso histórico nos recuerda la importancia de la participación ciudadana y la defensa de los valores democráticos para construir sociedades más justas y equitativas.
+2026-12-17 23:01:26 | USUARIO: Registra 9 en el Parcial 1 de Física Cuántica
+2026-12-17 23:01:27 | iteración 1 | registrar_nota({"materia": "Física Cuántica", "componente": "Parcial 1", "nota": 9}) -> {"ok": false, "error": "No existe la materia 'Física Cuántica'. Materias registradas: Base de Datos II, Ciencia de Datos, Inteligencia Artificial."}
+2026-12-17 23:01:28 | AGENTE (2 iteraciones, 3341 tokens, 1.96 s): No tengo registrada la materia "Física Cuántica". Las materias que tengo registradas son: Base de Datos II, Ciencia de Datos e Inteligencia Artificial. ¿Quieres que registre la nota en alguna de estas materias o deseas crear la materia Física Cuántica primero?
+2026-12-17 23:01:29 | USUARIO: Agrega la materia Redes con Parcial 1 de 50% y Parcial 2 de 30%
+2026-12-17 23:01:30 | iteración 1 | configurar_materia({"materia": "Redes", "componentes": [{"nombre": "Parcial 1", "peso": 50}, {"nombre": "Parcial 2", "peso": 30}]}) -> {"ok": false, "error": "Los pesos suman 80 %; deben sumar 100 %."}
+2026-12-17 23:01:31 | AGENTE (2 iteraciones, 3347 tokens, 2.12 s): Los pesos de los componentes que diste para la materia Redes suman 80%, pero deben sumar 100%. ¿Quieres agregar otro componente para completar el 20% restante?
+2026-12-17 23:01:32 | USUARIO: Agenda el Examen 2 de IA para el 31 de febrero de 2027
+2026-12-17 23:01:33 | AGENTE (1 iteraciones, 1632 tokens, 1.2 s): El 31 de febrero no es una fecha válida porque febrero tiene como máximo 29 días en años bisiestos. Por favor, indícame otra fecha para agendar el Examen 2 de IA.
+2026-12-17 23:01:35 | USUARIO: Muéstrame el gráfico de mis notas de Química
+2026-12-17 23:01:35 | iteración 1 | graficar_notas({"tipo": "materia", "materia": "Química"}) -> {"ok": false, "error": "No existe la materia 'Química'. Materias registradas: Base de Datos II, Ciencia de Datos, Inteligencia Artificial."}
+2026-12-17 23:01:36 | AGENTE (2 iteraciones, 3310 tokens, 1.8 s): No tengo registrada la materia "Química" en tus notas. Las materias que tienes registradas son: Base de Datos II, Ciencia de Datos e Inteligencia Artificial. ¿Quieres que te muestre el gráfico de alguna de estas materias?

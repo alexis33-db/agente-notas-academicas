@@ -1,0 +1,10 @@
+.env
+datos/
+logs/
+graficos/
+exportes/
+resultados/bases/
+resultados/archivos/
+__pycache__/
+.ipynb_checkpoints/
+*.zip
